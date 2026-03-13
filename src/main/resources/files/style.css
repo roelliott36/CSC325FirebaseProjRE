@@ -1,0 +1,39 @@
+.table-view .column-header-background {
+    -fx-background-color: #a3a3a3;
+}
+
+.table-view .column-header {
+    -fx-background-color: #a3a3a3;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #ffffff;
+}
+
+.menu-bar {
+    -fx-background-color: #994800;
+}
+
+.menu-bar .label {
+    -fx-text-fill: #333333;
+    -fx-font-weight: bold;
+}
+
+.button {
+    -fx-background-color: #c3934c;
+    -fx-font-weight: bold;
+}
+
+.anchor {
+    -fx-background-color: #c3934c;
+}
+
+.vbox {
+    -fx-background-color: #72ff1e;
+}
+
+.gray-button {
+    -fx-background-color: #a3a3a3;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}

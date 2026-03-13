@@ -26,8 +26,15 @@ public class App extends Application {
         fstore = contxtFirebase.firebase();
         fauth = FirebaseAuth.getInstance();
         scene = new Scene(loadFXML("/files/AccessFBView.fxml"));
+
+        scene.getStylesheets().add(
+                App.class.getResource("/files/style.css").toExternalForm()
+        );
+
         primaryStage.setScene(scene);
+        primaryStage.setTitle("Firebase Webview");
         primaryStage.show();
+
     }
 
     public static void setRoot(String fxml) throws IOException {
