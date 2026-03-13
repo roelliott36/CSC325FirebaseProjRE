@@ -4,6 +4,8 @@
  */
 package com.example.csc325_firebase_webview_auth.model;
 
+import javafx.beans.property.StringProperty;
+
 /**
  *
  * @author MoaathAlrajab

@@ -32,7 +32,7 @@ import javafx.scene.control.cell.PropertyValueFactory;
 public class AccessFBView {
 
 
-     @FXML
+    @FXML
     private TextField nameField;
     @FXML
     private TextField majorField;
@@ -54,7 +54,7 @@ public class AccessFBView {
     private TableColumn<Person, String> majorColumn;
 
     @FXML
-    private TableColumn<Person, Integer> ageColumn;
+    private TableColumn<Person, String> ageColumn;
 
     @FXML
     private TextArea outputField;
@@ -66,7 +66,8 @@ public class AccessFBView {
         return listOfUsers;
     }
 
-    void initialize() {
+    @FXML
+    public void initialize() {
 
         AccessDataViewModel accessDataViewModel = new AccessDataViewModel();
         nameField.textProperty().bindBidirectional(accessDataViewModel.userNameProperty());
@@ -75,8 +76,11 @@ public class AccessFBView {
 
         nameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
         majorColumn.setCellValueFactory(new PropertyValueFactory<>("major"));
-        ageColumn.setCellValueFactory(new PropertyValueFactory<>("age"));
-
+        ageColumn.setCellValueFactory(cellData ->
+                new javafx.beans.property.SimpleStringProperty(
+                        String.valueOf(cellData.getValue().getAge())
+                )
+        );
         userTable.setItems(listOfUsers);
     }
 
@@ -85,17 +89,17 @@ public class AccessFBView {
         addData();
     }
 
-        @FXML
+    @FXML
     private void readRecord(ActionEvent event) {
         readFirebase();
     }
 
-            @FXML
+    @FXML
     private void regRecord(ActionEvent event) {
         registerUser();
     }
 
-     @FXML
+    @FXML
     private void switchToSecondary() throws IOException {
         App.setRoot("/files/WebContainer.fxml");
     }
@@ -112,9 +116,11 @@ public class AccessFBView {
         ApiFuture<WriteResult> result = docRef.set(data);
     }
 
-        public boolean readFirebase()
-         {
-             key = false;
+    public boolean readFirebase()
+    {
+        key = false;
+        listOfUsers.clear();
+        outputField.clear();
 
         //asynchronously retrieve all documents
         ApiFuture<QuerySnapshot> future =  App.fstore.collection("References").get();
@@ -140,19 +146,19 @@ public class AccessFBView {
             }
             else
             {
-               System.out.println("No data");
+                System.out.println("No data");
             }
             key=true;
 
         }
         catch (InterruptedException | ExecutionException ex)
         {
-             ex.printStackTrace();
+            ex.printStackTrace();
         }
         return key;
     }
 
-        public void sendVerificationEmail() {
+    public void sendVerificationEmail() {
         try {
             UserRecord user = App.fauth.getUser("name");
             //String url = user.getPassword();
@@ -177,7 +183,7 @@ public class AccessFBView {
             return true;
 
         } catch (FirebaseAuthException ex) {
-           // Logger.getLogger(FirestoreContext.class.getName()).log(Level.SEVERE, null, ex);
+            // Logger.getLogger(FirestoreContext.class.getName()).log(Level.SEVERE, null, ex);
             return false;
         }
 
